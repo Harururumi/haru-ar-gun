@@ -1,5 +1,5 @@
-// 집안 AR 총게임 오프라인 캐시 v1.0
-const CACHE = 'haru-ar-gun-v1.0';
+// 집안 AR 총게임 오프라인 캐시 v1.0-rail1
+const CACHE = 'haru-ar-gun-v1.0-rail1';
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon.svg", "assets/index-hx660xdk.js", "assets/index-tphb6wjf.css"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
