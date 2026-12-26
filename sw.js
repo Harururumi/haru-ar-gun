@@ -1,6 +1,6 @@
-// 집안 AR 총게임 오프라인 캐시 v3.0 (cache-first)
-const CACHE='haru-ar-gun-offline4';
-const ASSETS=["./", "index.html", "manifest.webmanifest", "icon.svg", "assets/index-hx660xdk.js", "assets/index-tphb6wjf.css"];
+// 집안 AR 총게임 오프라인 캐시 v2026.12.26 3D 총 (cache-first)
+const CACHE='haru-ar-gun-20261226-3d';
+const ASSETS=["./", "index.html", "manifest.webmanifest", "icon.svg", "assets/app-20261226-dcc1bb68.css", "parts/part-00.txt", "parts/part-01.txt", "parts/part-02.txt", "parts/part-03.txt", "parts/part-04.txt", "parts/part-05.txt", "parts/part-06.txt", "parts/part-07.txt", "parts/part-08.txt"];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);for(const a of ASSETS){let ok=false;for(let t=0;t<4&&!ok;t++){try{await c.add(new Request(a,{cache:'reload'}));ok=true}catch(err){await new Promise(r=>setTimeout(r,700))}}if(!ok)throw new Error('precache '+a)}await self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})())});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;e.respondWith((async()=>{const hit=await caches.match(e.request,{ignoreSearch:true});if(hit){fetch(e.request).then(r=>{if(r&&r.ok)caches.open(CACHE).then(c=>c.put(e.request,r))}).catch(()=>{});return hit}try{const r=await fetch(e.request);if(r&&r.ok){const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp))}return r}catch(err){return (await caches.match('index.html',{ignoreSearch:true}))||Response.error()}})())});
